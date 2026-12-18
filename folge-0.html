@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folge 0: Claude einrichten · Selbst gelöst</title><style>@font-face{font-family:A;src:url(schrift/Atkinson-Regular.ttf)}@font-face{font-family:A;font-weight:700;src:url(schrift/Atkinson-Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#F5EFE6;color:#14211F;font-family:A,Verdana,sans-serif;font-size:22px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px 64px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:28px}header img{width:64px;height:64px;border-radius:14px}header span{font-weight:700;font-size:30px;color:#1F4743}
+.kick{color:#A06E14;font-weight:700;font-size:22px;margin:0}h1{font-size:44px;line-height:1.15;margin:4px 0 24px}h2{font-size:30px;margin:40px 0 12px}
+.card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.step{display:flex;gap:16px;align-items:flex-start;margin:0 0 18px}.num{flex:none;width:44px;height:44px;border-radius:50%;background:#F2B544;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center}
+button.copy{display:block;width:100%;font:700 34px A,Verdana,sans-serif;color:#F5EFE6;background:#1F4743;border:0;border-radius:18px;padding:26px 20px;cursor:pointer;margin:8px 0 6px}
+button.copy:hover{background:#163733}button.copy.ok{background:#2E7D5A}
+button.small{font:700 24px A,Verdana,sans-serif;color:#14211F;background:#F2B544;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;margin-top:10px}
+button.small.ok{background:#2E7D5A;color:#fff}
+.keys b{display:inline-block;border:2px solid #14211F;border-radius:8px;padding:0 10px;margin:0 3px;font-size:20px;background:#fff}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700;color:#1F4743}
+pre{white-space:pre-wrap;background:#F5EFE6;border-radius:12px;padding:18px;font:18px/1.5 A,Verdana,sans-serif;margin:12px 0 0}
+.hint{color:#55605E;font-size:19px}footer{margin-top:48px;font-size:17px;color:#55605E}
+</style></head><body><div class="wrap">
+<header><img src="bilder/logo.png" alt=""><span>Selbst gelöst</span></header>
+<p class="kick">Folge 0</p><h1>Claude einrichten: dein erster Rechner</h1>
+<div class="card">
+<div class="step"><div class="num">1</div><div>Klicke auf den Knopf. Dein Computer merkt sich dann den Auftrag.</div></div>
+<button class="copy" onclick="kopiere('auftrag',this,'Auftrag kopieren')">Auftrag kopieren</button>
+<div class="step" style="margin-top:22px"><div class="num">2</div><div class="keys">Bei Claude ins Feld klicken und einfügen: auf dem Mac <b>cmd</b>+<b>V</b>, unter Windows <b>Strg</b>+<b>V</b>.</div></div>
+<details><summary>Auftrag ansehen</summary><pre id="auftrag">Erstelle mir als Artefakt einen kleinen Rechner für Hefezopf (Butterzopf) für 4 Personen. Zeig alle Zutaten in Gramm und Milliliter, auf ganze Zahlen gerundet, ohne Teelöffel. Ich will oben die Anzahl Personen ändern können, und die Mengen passen sich an.</pre></details>
+</div>
+<p class="hint">Kein Rechner erschienen? Schreib in den Chat: Bitte zeige mir das als Artefakt.</p>
+<footer>Selbst gelöst: Mit KI Alltagsprobleme selbst lösen, Schritt für Schritt. Moderator Thomas ist ein KI-Avatar. Alle Preise in den Beispielen sind erfunden. Nicht von Anthropic gesponsert. Stand Dezember 2026.</footer>
+</div><script>function kopiere(id,btn,text){var t=document.getElementById(id).textContent;function ok(){btn.classList.add('ok');btn.textContent='Kopiert ✓';setTimeout(function(){btn.classList.remove('ok');btn.textContent=text},6000)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){alt(t)&&ok()})}else{alt(t)&&ok()}}
+function alt(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(!r)alert('Das Kopieren hat nicht geklappt. Öffne unten «Auftrag ansehen», markiere den Text und kopiere ihn.');return r}</script></body></html>
